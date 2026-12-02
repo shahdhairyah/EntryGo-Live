@@ -104,40 +104,24 @@ export function GatePage() {
 
   const handleJoin = async (values: GateJoinValues) => {
     try {
-      const raw = (await joinGate(values.code)) as unknown as
-        | {
-            found?: boolean;
-            event?: {
-              id: string;
-              name: string;
-              club: string;
-              starts_at: string;
-              venue: string;
-              art: number;
-            };
-            event_id?: string;
-            name?: string;
-            club?: string;
-            starts_at?: string;
-            venue?: string;
-            art?: number;
-          }
-        | null;
+      const raw = (await joinGate(values.code)) as unknown;
+      const payload = (Array.isArray(raw) ? raw[0] : raw) as Record<string, unknown> | null;
+      const nestedEvent = payload?.event as Record<string, unknown> | undefined;
+      const evId = (nestedEvent?.id ?? payload?.event_id ?? payload?.id) as string | undefined;
 
-      const event =
-        raw?.event ??
-        (raw?.event_id
-          ? {
-              id: raw.event_id,
-              name: raw.name || "Event",
-              club: raw.club || "",
-              starts_at: raw.starts_at || "",
-              venue: raw.venue || "",
-              art: raw.art ?? 0
-            }
-          : null);
+      const event = evId
+        ? {
+            id: evId,
+            name: String(nestedEvent?.name ?? payload?.name ?? "Event"),
+            club: String(nestedEvent?.club ?? payload?.club ?? ""),
+            starts_at: String(nestedEvent?.starts_at ?? payload?.starts_at ?? ""),
+            venue: String(nestedEvent?.venue ?? payload?.venue ?? ""),
+            art: Number(nestedEvent?.art ?? payload?.art ?? 0)
+          }
+        : null;
 
       if (!event) {
+        console.warn("gp_gate_join returned no event:", raw);
         addToast("Invalid gate code. Please check with the organiser.", "error");
         return;
       }
