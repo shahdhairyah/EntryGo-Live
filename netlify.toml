@@ -1,11 +1,10 @@
-[[redirects]]
-  from = "/gate"
-  to = "/gate/index.html"
-  status = 200
+[build]
+  command = "npm run build"
+  publish = "dist"
 
 [[redirects]]
-  from = "/p"
-  to = "/p/index.html"
+  from = "/*"
+  to = "/index.html"
   status = 200
 
 [[headers]]

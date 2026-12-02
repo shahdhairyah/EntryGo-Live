@@ -1,18 +1,29 @@
-node_modules/
-.DS_Store
-Thumbs.db
-.env
-.env.*
-!.env.example
-# local tooling and design-process scratch
-.claude/
-.impeccable/src/art_png/
-.impeccable/review/*-full.png
-.impeccable/review/crop-*.png
+# Dependencies
+node_modules
+.pnp
+.pnp.js
 
-# design process (kept local)
-.impeccable/
-PRODUCT.md
-DESIGN.md
-DESIGN.json
-supabase/.temp/
+# Build
+dist
+dist-ssr
+*.local
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Editor & OS
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vscode/*
+!.vscode/extensions.json
+
+# Testing
+coverage
+playwright-report
+test-results
