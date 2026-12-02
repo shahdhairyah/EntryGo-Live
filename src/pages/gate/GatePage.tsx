@@ -104,18 +104,51 @@ export function GatePage() {
 
   const handleJoin = async (values: GateJoinValues) => {
     try {
-      const res = await joinGate(values.code);
-      if (!res.found || !res.event) {
+      const raw = (await joinGate(values.code)) as unknown as
+        | {
+            found?: boolean;
+            event?: {
+              id: string;
+              name: string;
+              club: string;
+              starts_at: string;
+              venue: string;
+              art: number;
+            };
+            event_id?: string;
+            name?: string;
+            club?: string;
+            starts_at?: string;
+            venue?: string;
+            art?: number;
+          }
+        | null;
+
+      const event =
+        raw?.event ??
+        (raw?.event_id
+          ? {
+              id: raw.event_id,
+              name: raw.name || "Event",
+              club: raw.club || "",
+              starts_at: raw.starts_at || "",
+              venue: raw.venue || "",
+              art: raw.art ?? 0
+            }
+          : null);
+
+      if (!event) {
         addToast("Invalid gate code. Please check with the organiser.", "error");
         return;
       }
+
       setSession({
         code: values.code,
         gateName: values.gateName,
         deviceId: `dev-${Math.random().toString(36).slice(2, 8)}`,
-        event: res.event
+        event
       });
-      addToast(`Joined ${res.event.name} at ${values.gateName}`, "success");
+      addToast(`Joined ${event.name} at ${values.gateName}`, "success");
     } catch (err) {
       addToast(err instanceof Error ? err.message : "Failed to join gate", "error");
     }
