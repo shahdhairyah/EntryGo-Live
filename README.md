@@ -92,3 +92,4 @@ MIT. Fonts are SIL OFL; vendored libraries keep their own licences ([vendor/LICE
 # EntryGo
 # EntryGo-Live
 # EntryGo-Live
+# EntryGo-Live
